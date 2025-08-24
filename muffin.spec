@@ -44,7 +44,7 @@ BuildRequires:	pango-devel >= 1:1.30
 %{?with_pipewire:BuildRequires:	pipewire-devel >= 0.3.0}
 BuildRequires:	pkgconfig >= 1:0.21
 BuildRequires:	python >= 1:2.5
-BuildRequires:	rpmbuild(macros) >= 1.736
+BuildRequires:	rpmbuild(macros) >= 2.042
 BuildRequires:	startup-notification-devel >= 0.7
 %{?with_sysprof:BuildRequires:	sysprof-devel >= 3.35.2}
 # or elogind-devel
