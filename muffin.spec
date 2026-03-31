@@ -6,15 +6,18 @@
 Summary:	Window and compositing manager based on Clutter
 Summary(pl.UTF-8):	Zarządca okien i składania oparty na bibliotece Clutter
 Name:		muffin
-Version:	6.4.1
+Version:	6.6.3
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications
 #Source0Download: https://github.com/linuxmint/muffin/tags
 Source0:	https://github.com/linuxmint/muffin/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	f21cbdfc8efde459e0cfe6fd06ef65ed
+# Source0-md5:	b5d1e21e85eed789063f7530b3982104
 URL:		https://github.com/linuxmint/muffin
 BuildRequires:	EGL-devel
+BuildRequires:	OpenGL-devel
+BuildRequires:	OpenGL-GLX-devel
+BuildRequires:	OpenGLESv2-devel
 # <EGL/eglmesaext.h>
 BuildRequires:	Mesa-libEGL-devel
 BuildRequires:	Mesa-libgbm-devel >= 10.3
@@ -34,11 +37,11 @@ BuildRequires:	json-glib-devel >= 0.12.0
 BuildRequires:	libcanberra-gtk3-devel >= 0.26
 BuildRequires:	libdrm-devel
 BuildRequires:	libgudev-devel >= 232
-BuildRequires:	libinput-devel >= 1.7
+BuildRequires:	libinput-devel >= 1.19.0
 BuildRequires:	libwacom-devel >= 0.13
 # xcb-randr xcb-res
 BuildRequires:	libxcb-devel
-BuildRequires:	meson >= 0.56.0
+BuildRequires:	meson >= 1.0.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pango-devel >= 1:1.30
 %{?with_pipewire:BuildRequires:	pipewire-devel >= 0.3.0}
@@ -51,9 +54,9 @@ BuildRequires:	startup-notification-devel >= 0.7
 BuildRequires:	systemd-devel >= 1:209
 BuildRequires:	udev-devel >= 1:228
 # wayland-client wayland-server
-BuildRequires:	wayland-devel >= 1.13.0
+BuildRequires:	wayland-devel >= 1.20
 BuildRequires:	wayland-egl-devel
-BuildRequires:	wayland-protocols >= 1.19
+BuildRequires:	wayland-protocols >= 1.36
 BuildRequires:	xkeyboard-config
 BuildRequires:	xorg-lib-libICE-devel
 BuildRequires:	xorg-lib-libSM-devel
@@ -78,7 +81,7 @@ Requires:	cinnamon-desktop >= 5.3
 Requires:	dbus-x11
 Requires:	libcanberra-gtk3 >= 0.26
 Requires:	startup-notification >= 0.7
-Requires:	wayland >= 1.13.0
+Requires:	wayland >= 1.20
 Requires:	zenity
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -119,6 +122,7 @@ Requires:	graphene >= 1.9.3
 Requires:	gtk+3 >= 3.19.8
 Requires:	json-glib >= 0.12.0
 Requires:	libgudev >= 232
+Requires:	libinput >= 1.19.0
 Requires:	libwacom >= 0.13
 Requires:	pango >= 1:1.30
 Requires:	xorg-lib-libXcomposite >= 0.4
@@ -201,11 +205,11 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -f %{name}.lang
 %defattr(644,root,root,755)
-%doc NEWS README.md
+%doc NEWS README.md debian/changelog
 %attr(755,root,root) %{_bindir}/muffin
 %attr(755,root,root) %{_libexecdir}/muffin-restart-helper
 %dir %{_libdir}/muffin/plugins
-%attr(755,root,root) %{_libdir}/muffin/plugins/libdefault.so
+%{_libdir}/muffin/plugins/libdefault.so
 %{_datadir}/glib-2.0/schemas/org.cinnamon.muffin.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.cinnamon.muffin.wayland.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.cinnamon.muffin.x11.gschema.xml
@@ -214,12 +218,12 @@ rm -rf $RPM_BUILD_ROOT
 
 %files libs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmuffin.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmuffin.so.0
-%attr(755,root,root) %{_libdir}/muffin/libmuffin-clutter-0.so.*
-%attr(755,root,root) %{_libdir}/muffin/libmuffin-cogl-0.so.*
-%attr(755,root,root) %{_libdir}/muffin/libmuffin-cogl-pango-0.so.*
-%attr(755,root,root) %{_libdir}/muffin/libmuffin-cogl-path-0.so.*
+%{_libdir}/libmuffin.so.*.*.*
+%ghost %{_libdir}/libmuffin.so.0
+%{_libdir}/muffin/libmuffin-clutter-0.so.*
+%{_libdir}/muffin/libmuffin-cogl-0.so.*
+%{_libdir}/muffin/libmuffin-cogl-pango-0.so.*
+%{_libdir}/muffin/libmuffin-cogl-path-0.so.*
 %dir %{_libdir}/muffin
 %{_libdir}/muffin/Cally-0.typelib
 %{_libdir}/muffin/Clutter-0.typelib
@@ -230,11 +234,11 @@ rm -rf $RPM_BUILD_ROOT
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmuffin.so
-%attr(755,root,root) %{_libdir}/muffin/libmuffin-clutter-0.so
-%attr(755,root,root) %{_libdir}/muffin/libmuffin-cogl-0.so
-%attr(755,root,root) %{_libdir}/muffin/libmuffin-cogl-pango-0.so
-%attr(755,root,root) %{_libdir}/muffin/libmuffin-cogl-path-0.so
+%{_libdir}/libmuffin.so
+%{_libdir}/muffin/libmuffin-clutter-0.so
+%{_libdir}/muffin/libmuffin-cogl-0.so
+%{_libdir}/muffin/libmuffin-cogl-pango-0.so
+%{_libdir}/muffin/libmuffin-cogl-path-0.so
 %{_libdir}/muffin/Cally-0.gir
 %{_libdir}/muffin/Clutter-0.gir
 %{_libdir}/muffin/ClutterX11-0.gir
