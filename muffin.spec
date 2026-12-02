@@ -6,13 +6,13 @@
 Summary:	Window and compositing manager based on Clutter
 Summary(pl.UTF-8):	Zarządca okien i składania oparty na bibliotece Clutter
 Name:		muffin
-Version:	6.6.3
+Version:	6.8.6
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications
 #Source0Download: https://github.com/linuxmint/muffin/tags
 Source0:	https://github.com/linuxmint/muffin/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	b5d1e21e85eed789063f7530b3982104
+# Source0-md5:	62865ea4a73ac4d43b2087da716be0e8
 URL:		https://github.com/linuxmint/muffin
 BuildRequires:	EGL-devel
 BuildRequires:	OpenGL-devel
@@ -29,7 +29,7 @@ BuildRequires:	dbus-devel
 BuildRequires:	fribidi-devel >= 1.0.0
 BuildRequires:	gettext-devel
 BuildRequires:	gettext-tools
-BuildRequires:	glib2-devel >= 1:2.67.3
+BuildRequires:	glib2-devel >= 1:2.76.0
 BuildRequires:	gobject-introspection-devel >= 1.40
 BuildRequires:	graphene-devel >= 1.9.3
 BuildRequires:	gtk+3-devel >= 3.19.8
@@ -48,15 +48,16 @@ BuildRequires:	pango-devel >= 1:1.30
 BuildRequires:	pkgconfig >= 1:0.21
 BuildRequires:	python >= 1:2.5
 BuildRequires:	rpmbuild(macros) >= 2.042
+BuildRequires:	sed >= 4.0
 BuildRequires:	startup-notification-devel >= 0.7
 %{?with_sysprof:BuildRequires:	sysprof-devel >= 3.35.2}
 # or elogind-devel
 BuildRequires:	systemd-devel >= 1:209
 BuildRequires:	udev-devel >= 1:228
 # wayland-client wayland-server
-BuildRequires:	wayland-devel >= 1.20
+BuildRequires:	wayland-devel >= 1.22
 BuildRequires:	wayland-egl-devel
-BuildRequires:	wayland-protocols >= 1.36
+BuildRequires:	wayland-protocols >= 1.38
 BuildRequires:	xkeyboard-config
 BuildRequires:	xorg-lib-libICE-devel
 BuildRequires:	xorg-lib-libSM-devel
@@ -75,13 +76,13 @@ BuildRequires:	xorg-lib-libXtst-devel
 BuildRequires:	xorg-lib-libxkbcommon-devel >= 0.4.3
 BuildRequires:	xorg-lib-libxkbcommon-x11-devel >= 0.4.3
 BuildRequires:	xorg-lib-libxkbfile-devel
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	cinnamon-desktop >= 5.3
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	cinnamon-desktop%{?_isa} >= 5.3
 #Requires:	control-center-filesystem
 Requires:	dbus-x11
-Requires:	libcanberra-gtk3 >= 0.26
+Requires:	libcanberra-gtk3%{?_isa} >= 0.26
 Requires:	startup-notification >= 0.7
-Requires:	wayland >= 1.20
+Requires:	wayland%{?_isa} >= 1.22
 Requires:	zenity
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -113,22 +114,22 @@ zarządzania oknami, aby pasowały do potrzeb środowiska.
 Summary:	Muffin shared libraries
 Summary(pl.UTF-8):	Biblioteki współdzielone Muffina
 Group:		X11/Libraries
-Requires:	atk >= 1:2.5.3
-Requires:	cairo >= 1.10
-Requires:	cairo-gobject >= 1.14.0
-Requires:	cinnamon-desktop-libs >= 5.3
-Requires:	glib2 >= 1:2.67.3
-Requires:	graphene >= 1.9.3
-Requires:	gtk+3 >= 3.19.8
-Requires:	json-glib >= 0.12.0
-Requires:	libgudev >= 232
-Requires:	libinput >= 1.19.0
-Requires:	libwacom >= 0.13
-Requires:	pango >= 1:1.30
-Requires:	xorg-lib-libXcomposite >= 0.4
-Requires:	xorg-lib-libXfixes >= 3
-Requires:	xorg-lib-libXi >= 1.7.4
-Requires:	xorg-lib-libXrandr >= 1.5.0
+Requires:	atk%{?_isa} >= 1:2.5.3
+Requires:	cairo%{?_isa} >= 1.10
+Requires:	cairo-gobject%{?_isa} >= 1.14.0
+Requires:	cinnamon-desktop-libs%{?_isa} >= 5.3
+Requires:	glib2%{?_isa} >= 1:2.76.0
+Requires:	graphene%{?_isa} >= 1.9.3
+Requires:	gtk+3%{?_isa} >= 3.19.8
+Requires:	json-glib%{?_isa} >= 0.12.0
+Requires:	libgudev%{?_isa} >= 232
+Requires:	libinput%{?_isa} >= 1.19.0
+Requires:	libwacom%{?_isa} >= 0.13
+Requires:	pango%{?_isa} >= 1:1.30
+Requires:	xorg-lib-libXcomposite%{?_isa} >= 0.4
+Requires:	xorg-lib-libXfixes%{?_isa} >= 3
+Requires:	xorg-lib-libXi%{?_isa} >= 1.7.4
+Requires:	xorg-lib-libXrandr%{?_isa} >= 1.5.0
 
 %description libs
 Muffin shared libraries.
@@ -140,28 +141,28 @@ Biblioteki współdzielone Muffina.
 Summary:	Development package for Muffin
 Summary(pl.UTF-8):	Pakiet programistyczny dla Muffina
 Group:		X11/Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Requires:	EGL-devel
 Requires:	OpenGL-devel
 Requires:	OpenGLESv2-devel >= 2.0
-Requires:	atk-devel >= 1:2.5.3
-Requires:	cairo-devel >= 1.10
-Requires:	cairo-gobject-devel >= 1.14.0
-Requires:	cinnamon-desktop-devel >= 5.3
-Requires:	gdk-pixbuf2-devel >= 2.0
-Requires:	glib2-devel >= 1:2.67.3
-Requires:	graphene-devel >= 1.9.3
-Requires:	gtk+3-devel >= 3.19.8
-Requires:	json-glib-devel >= 0.12.0
-Requires:	pango-devel >= 1:1.30
-Requires:	xorg-lib-libX11-devel
-Requires:	xorg-lib-libXcomposite-devel >= 0.4
-Requires:	xorg-lib-libXdamage-devel
-Requires:	xorg-lib-libXext-devel
-Requires:	xorg-lib-libXfixes-devel >= 3
-Requires:	xorg-lib-libXi-devel >= 1.7.4
-Requires:	xorg-lib-libXrandr-devel >= 1.5.0
-Requires:	xorg-lib-libXtst-devel
+Requires:	atk-devel%{?_isa} >= 1:2.5.3
+Requires:	cairo-devel%{?_isa} >= 1.10
+Requires:	cairo-gobject-devel%{?_isa} >= 1.14.0
+Requires:	cinnamon-desktop-devel%{?_isa} >= 5.3
+Requires:	gdk-pixbuf2-devel%{?_isa} >= 2.0
+Requires:	glib2-devel%{?_isa} >= 1:2.76.0
+Requires:	graphene-devel%{?_isa} >= 1.9.3
+Requires:	gtk+3-devel%{?_isa} >= 3.19.8
+Requires:	json-glib-devel%{?_isa} >= 0.12.0
+Requires:	pango-devel%{?_isa} >= 1:1.30
+Requires:	xorg-lib-libX11-devel%{?_isa}
+Requires:	xorg-lib-libXcomposite-devel%{?_isa} >= 0.4
+Requires:	xorg-lib-libXdamage-devel%{?_isa}
+Requires:	xorg-lib-libXext-devel%{?_isa}
+Requires:	xorg-lib-libXfixes-devel%{?_isa} >= 3
+Requires:	xorg-lib-libXi-devel%{?_isa} >= 1.7.4
+Requires:	xorg-lib-libXrandr-devel%{?_isa} >= 1.5.0
+Requires:	xorg-lib-libXtst-devel%{?_isa}
 Obsoletes:	muffin-apidocs < 5.8
 
 %description devel
@@ -174,6 +175,8 @@ dodatkowo narzędzia do testowania motywów Metacity/Muffina.
 
 %prep
 %setup -q
+
+%{__sed} -i -e '1s,/usr/bin/env python3,%{__python3},' src/cinnamon-list-windows
 
 %build
 %meson \
@@ -206,6 +209,7 @@ rm -rf $RPM_BUILD_ROOT
 %files -f %{name}.lang
 %defattr(644,root,root,755)
 %doc NEWS README.md debian/changelog
+%attr(755,root,root) %{_bindir}/cinnamon-list-windows
 %attr(755,root,root) %{_bindir}/muffin
 %attr(755,root,root) %{_libexecdir}/muffin-restart-helper
 %dir %{_libdir}/muffin/plugins
@@ -213,6 +217,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/glib-2.0/schemas/org.cinnamon.muffin.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.cinnamon.muffin.wayland.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.cinnamon.muffin.x11.gschema.xml
+/lib/udev/rules.d/61-muffin.rules
 %{_desktopdir}/muffin.desktop
 %{_mandir}/man1/muffin.1*
 
